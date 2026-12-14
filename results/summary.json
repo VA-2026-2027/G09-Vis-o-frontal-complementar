@@ -1,0 +1,64 @@
+[
+  {
+    "scenario": "follow",
+    "duration_s": 40.0,
+    "dt_s": 0.05,
+    "collisions": 0,
+    "min_same_lane_gap_m": 6.779168701157789,
+    "final_x_m": 113.30193476217377,
+    "final_y_m": 0.0,
+    "final_speed_mps": 2.4993664635486836,
+    "states": [
+      "FOLLOW"
+    ],
+    "source": "deterministic synthetic simulation"
+  },
+  {
+    "scenario": "overtake",
+    "duration_s": 40.0,
+    "dt_s": 0.05,
+    "collisions": 0,
+    "min_same_lane_gap_m": 19.99378245023635,
+    "final_x_m": 159.79224560597703,
+    "final_y_m": -4.621129644020931e-08,
+    "final_speed_mps": 6.0,
+    "states": [
+      "FOLLOW",
+      "CHANGE_LEFT",
+      "PASS",
+      "RETURN",
+      "COMPLETE"
+    ],
+    "source": "deterministic synthetic simulation"
+  },
+  {
+    "scenario": "blocked",
+    "duration_s": 40.0,
+    "dt_s": 0.05,
+    "collisions": 0,
+    "min_same_lane_gap_m": 5.00012279801362,
+    "final_x_m": 28.799879205560917,
+    "final_y_m": 0.0,
+    "final_speed_mps": 3.974189834714536e-05,
+    "states": [
+      "FOLLOW"
+    ],
+    "source": "deterministic synthetic simulation"
+  },
+  {
+    "scenario": "dropout",
+    "duration_s": 40.0,
+    "dt_s": 0.05,
+    "collisions": 0,
+    "min_same_lane_gap_m": 19.99378245023635,
+    "final_x_m": 21.88459327598054,
+    "final_y_m": 3.1994853846230074,
+    "final_speed_mps": 0.0,
+    "states": [
+      "FOLLOW",
+      "CHANGE_LEFT",
+      "STOP_INVALID_INPUT"
+    ],
+    "source": "deterministic synthetic simulation"
+  }
+]

@@ -1,0 +1,33 @@
+# Isolated synthetic demonstration; no camera device or course .env required.
+services:
+  simulation:
+    image: atlascar-g9:local
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ros:jazzy-ros-base@sha256:00b8d47a6e6384a2834e3d01fa87ae767876543baa574f2d64a75c04ea33c698
+    environment:
+      ROS_DOMAIN_ID: 89
+      RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+    volumes:
+      - ./results:/data
+    init: true
+    stop_grace_period: 20s
+    command: [ros2, launch, g9_camera, simulation.launch.py, "scenario:=${SCENARIO:-follow}", "manoeuvre:=${MANOEUVRE:-follow}"]
+  # Recorded images (e.g. ATLAS_records) -> image_folder -> perception -> visualiser.
+  # Annotated frames are written to results/records_annotated.
+  records:
+    image: atlascar-g9:local
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ros:jazzy-ros-base@sha256:00b8d47a6e6384a2834e3d01fa87ae767876543baa574f2d64a75c04ea33c698
+    environment:
+      ROS_DOMAIN_ID: 89
+      RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+    volumes:
+      - ${IMAGES_DIR:-../../../ATLAS_records}:/images:ro
+      - ./results:/data
+    init: true
+    profiles: [records]
+    command: [ros2, launch, g9_camera, records.launch.py, "folder:=/images", "speed:=${SPEED:-5.0}", "save_dir:=/data/records_annotated"]

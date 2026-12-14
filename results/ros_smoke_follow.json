@@ -1,0 +1,18 @@
+{
+  "scenario": "follow",
+  "lane_source": "camera perception Path",
+  "wall_duration_s": 25.0,
+  "counts": {
+    "odom": 486,
+    "images": 242,
+    "detections": 49,
+    "metric_paths": 243
+  },
+  "final": {
+    "x": 74.36296058420108,
+    "y": 0.0001456483457550841,
+    "speed": 2.3966041772378204,
+    "max_y": 0.00014783329107384934
+  },
+  "passed": true
+}

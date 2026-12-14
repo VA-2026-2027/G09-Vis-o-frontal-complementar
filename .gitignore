@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.env
+bags/
+models/*.onnx
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Vídeos gerados (grandes demais para o repositório)
+*.mp4
+
+# Ficheiros temporários do Office e do sistema
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# A bag de demonstração passou para data/
+results/bag_smoke_verified/
+results/bag_smoke_verified_export/

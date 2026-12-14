@@ -1,0 +1,17 @@
+{
+  "source": "synthetic RGB lane perception plus ray-cast LiDAR",
+  "duration_s": 40.0,
+  "frames": 400,
+  "valid_lane_frames": 400,
+  "collisions": 0,
+  "states": [
+    "FOLLOW",
+    "CHANGE_LEFT",
+    "PASS",
+    "RETURN",
+    "COMPLETE"
+  ],
+  "final_x_m": 159.7922311858402,
+  "final_y_m": 0.0001766607898153662,
+  "max_y_m": 3.5501831940905673
+}

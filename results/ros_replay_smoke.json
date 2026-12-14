@@ -1,0 +1,8 @@
+{
+  "source": "synthetic MCAP replay",
+  "counts": {
+    "paths": 54,
+    "valid_paths": 53
+  },
+  "passed": true
+}

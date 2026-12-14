@@ -1,0 +1,18 @@
+{
+  "scenario": "blocked",
+  "lane_source": "camera perception Path",
+  "wall_duration_s": 25.0,
+  "counts": {
+    "odom": 483,
+    "images": 241,
+    "detections": 49,
+    "metric_paths": 241
+  },
+  "final": {
+    "x": 28.778015627195547,
+    "y": 0.00014462993632296663,
+    "speed": 0.0072981846204848815,
+    "max_y": 0.00014462993632296663
+  },
+  "passed": true
+}

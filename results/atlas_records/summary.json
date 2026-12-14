@@ -1,0 +1,87 @@
+{
+  "source": "../../../ATLAS_records",
+  "frames": 2188,
+  "image_sizes": {
+    "964x724": 2188
+  },
+  "opencv": "5.1.0",
+  "detector": "importado de results/atlas_records/predictions_hog.csv",
+  "detector_note": null,
+  "detections_per_class": {
+    "person": 221
+  },
+  "lane_both_lines_pct": 26.6,
+  "lane_one_line_pct": 45.0,
+  "lane_none_pct": 28.4,
+  "mean_processing_ms": 15.9,
+  "processing_ms_includes": "faixas",
+  "sessions": {
+    "20261104_122314": {
+      "frames": 262,
+      "no_lane": 107,
+      "detections": 13,
+      "frames_with_detections": 12,
+      "one_line": 130,
+      "both_lines": 25
+    },
+    "20261104_124149": {
+      "frames": 615,
+      "both_lines": 201,
+      "one_line": 281,
+      "detections": 79,
+      "frames_with_detections": 71,
+      "no_lane": 133
+    },
+    "20261104_125324": {
+      "frames": 210,
+      "one_line": 68,
+      "both_lines": 95,
+      "detections": 18,
+      "frames_with_detections": 18,
+      "no_lane": 47
+    },
+    "20261119_162645": {
+      "frames": 203,
+      "one_line": 86,
+      "detections": 5,
+      "frames_with_detections": 5,
+      "both_lines": 41,
+      "no_lane": 76
+    },
+    "20261119_163359": {
+      "frames": 488,
+      "both_lines": 99,
+      "one_line": 210,
+      "detections": 57,
+      "frames_with_detections": 51,
+      "no_lane": 179
+    },
+    "20261119_164320": {
+      "frames": 142,
+      "one_line": 88,
+      "both_lines": 31,
+      "detections": 23,
+      "frames_with_detections": 22,
+      "no_lane": 23
+    },
+    "20261119_164626": {
+      "frames": 257,
+      "one_line": 113,
+      "both_lines": 89,
+      "detections": 25,
+      "frames_with_detections": 23,
+      "no_lane": 55
+    },
+    "20261119_165911": {
+      "frames": 11,
+      "one_line": 9,
+      "no_lane": 2,
+      "detections": 1,
+      "frames_with_detections": 1
+    }
+  },
+  "notes": [
+    "Faixas em píxeis, sem calibração: não há distância lateral em metros.",
+    "Contagens de deteção não são precisão/recall; anotar annotation_sample.csv e usar g9.evaluate."
+  ]
+}

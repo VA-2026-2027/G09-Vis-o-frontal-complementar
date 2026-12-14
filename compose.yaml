@@ -1,0 +1,60 @@
+x-build: &build
+  context: .
+  args:
+    BASE_IMAGE: ${BASE_IMAGE:?Define BASE_IMAGE with the image supplied by the lecturers}
+x-common: &common
+  build: *build
+  image: atlascar-g9:local
+  network_mode: host
+  environment: &environment
+    ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:?Set the domain agreed in the common repository}
+    RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+    CAMERA_NAMESPACE: ${CAMERA_NAMESPACE:-/sensors/camera_front}
+  volumes:
+    - ${BAG_DIR:-./data}:/data
+    - ./config:/config:ro
+    - ./models:/models:ro
+  init: true
+  stop_grace_period: 25s
+services:
+  driver:
+    <<: *common
+    profiles: [camera_frente]
+    devices:
+      - ${CAMERA_DEVICE:-/dev/video0}:/dev/video0
+    environment:
+      <<: *environment
+      IMAGE_WIDTH: ${IMAGE_WIDTH:-640}
+      IMAGE_HEIGHT: ${IMAGE_HEIGHT:-480}
+      FPS: ${FPS:-30}
+      PIXEL_FORMAT: ${PIXEL_FORMAT:-mjpeg2rgb}
+      CAMERA_INFO_URL: ${CAMERA_INFO_URL:-}
+      CAMERA_X: ${CAMERA_X:-}
+      CAMERA_Y: ${CAMERA_Y:-}
+      CAMERA_Z: ${CAMERA_Z:-}
+      CAMERA_ROLL: ${CAMERA_ROLL:-}
+      CAMERA_PITCH: ${CAMERA_PITCH:-}
+      CAMERA_YAW: ${CAMERA_YAW:-}
+    command: [ros2, launch, g9_camera, camera.launch.py]
+  processing:
+    <<: *common
+    profiles: [camera_frente]
+    command: [ros2, run, g9_camera, perception]
+    environment:
+      <<: *environment
+      YOLO_MODEL: ${YOLO_MODEL:-}
+  recorder:
+    <<: *common
+    profiles: [record]
+    command: [bash, /opt/g9/scripts/record.sh]
+    environment:
+      <<: *environment
+      RUN_NAME: ${RUN_NAME:-}
+  simulation:
+    <<: *common
+    profiles: [simulation]
+    command: [ros2, launch, g9_camera, simulation.launch.py, "scenario:=${SCENARIO:-follow}", "manoeuvre:=${MANOEUVRE:-follow}"]
+  tests:
+    <<: *common
+    profiles: [test]
+    command: [python3, -m, unittest, discover, -s, tests, -v]

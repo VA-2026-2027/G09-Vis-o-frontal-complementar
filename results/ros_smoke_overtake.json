@@ -1,0 +1,18 @@
+{
+  "scenario": "overtake",
+  "lane_source": "camera perception Path",
+  "wall_duration_s": 35.0,
+  "counts": {
+    "odom": 687,
+    "images": 344,
+    "detections": 69,
+    "metric_paths": 343
+  },
+  "final": {
+    "x": 124.53834000958415,
+    "y": 0.0001492148141844572,
+    "speed": 6.0,
+    "max_y": 3.5480802096079516
+  },
+  "passed": true
+}

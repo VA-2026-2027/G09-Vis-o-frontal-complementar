@@ -1,0 +1,12 @@
+# Optional Linux X11 overlay. User authorizes local X11 access on the host.
+services:
+  driver:
+    environment:
+      DISPLAY: ${DISPLAY}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+  processing:
+    environment:
+      DISPLAY: ${DISPLAY}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
